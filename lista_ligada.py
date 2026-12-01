@@ -8,16 +8,15 @@ class ListaLigada:
 
 
     def inserir_inicio(self, item):
-        """ Adiciona no início da lista """
+        """Adiciona no início da lista"""
         
         novo_no = No(item)
         novo_no.proximo = self.primeiro
         self.primeiro = novo_no
         self.tamanho += 1
 
-
     def __str__(self):
-        """ Monta uma string com os itens da lista """
+        """Monta uma string com os itens da lista"""
 
         no_atual = self.primeiro
         string = ""
@@ -28,9 +27,8 @@ class ListaLigada:
 
         return string + "null"
 
-
     def adicionar(self, item):
-        """ Adiciona no fim da lista """
+        """Adiciona no fim da lista"""
 
         novo_no = No(item)
         if self.vazia():
@@ -42,10 +40,9 @@ class ListaLigada:
             atual.proximo = novo_no
         self.tamanho += 1
 
-
     def pesquisar(self, item):
-        """ Retorna True caso o item procurado exista na lista e
-        False, em caso contrário. """
+        """Retorna True caso o item procurado exista na lista e
+        False, em caso contrário."""
 
         atual = self.primeiro
         while atual:
@@ -54,10 +51,9 @@ class ListaLigada:
             atual = atual.proximo
         return False
 
-
     def obter(self, posicao):
-        """ Retorna o item guardado em uma determinada posição da lista.
-        Caso a posição não exista na lista, retorna None. """
+        """Retorna o item guardado em uma determinada posição da lista.
+        Caso a posição não exista na lista, retorna None."""
         
         if 0 <= posicao < self.tamanho:
             atual = self.primeiro
@@ -67,11 +63,10 @@ class ListaLigada:
         
         return None
 
-
     def inserir(self, posicao, item):
         if 0 <= posicao <= self.tamanho:
             if posicao == 0:
-                self.inserir_inicio(item)      # já incrementa tamanho
+                self.inserir_inicio(item)      # corrigindo bug (aparentemente) ja incrmenta tamanho
             else:
                 novo_no = No(item)
                 atual = self.primeiro
@@ -79,12 +74,12 @@ class ListaLigada:
                     atual = atual.proximo
                 novo_no.proximo = atual.proximo
                 atual.proximo = novo_no
-                self.tamanho += 1              # só aqui
+                self.tamanho += 1          
             return True
         return False
 
     def remover_inicio(self):
-        """ Remove o primeiro item da lista e o retorna """
+        """Remove o primeiro item da lista e o retorna"""
 
         if self.vazia():
             return None
@@ -95,9 +90,8 @@ class ListaLigada:
 
         return item_removido        
 
-
     def remover(self, posicao):
-        """ Remove um item de uma posição da lista
+        """Remove um item de uma posição da lista
         e puxa os demais itens para o início da lista.
         Ao final, retorna o item removido. Caso a posição não exista na lista ou se a lista estiver vazia, retorna None. """
 
@@ -114,9 +108,8 @@ class ListaLigada:
                 return item_removido
         return None
 
-
     def remover_item(self, item):
-        """ Remove um item existente na lista e retorna True.
+        """Remove um item existente na lista e retorna True.
         Caso o item não seja encontrado, retorna False. """
 
         if self.vazia():
@@ -133,7 +126,6 @@ class ListaLigada:
                 self.tamanho -= 1
                 return True
             atual = atual.proximo
-        
         return False
 
     def vazia(self):
